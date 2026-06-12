@@ -34,3 +34,7 @@ Thumbs.db
 
 # Chroma / Vector DB
 chroma_db/
+
+# Data
+Dataset/
+static

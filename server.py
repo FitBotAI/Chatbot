@@ -15,7 +15,7 @@ app = FastAPI()
 # --- RAG Engine Setup ---
 def create_engine():
     Settings.embed_model = HuggingFaceEmbedding(
-        model_name="BAAI/bge-m3"
+        model_name="BAAI/bge-small-en-v1.5"
     )
     Settings.llm = Groq(
         model="llama-3.1-8b-instant",
