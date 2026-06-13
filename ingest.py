@@ -10,7 +10,7 @@ load_dotenv()
 # 1. Load PDF
 print("Loading PDF...")
 documents = SimpleDirectoryReader(
-    input_dir="D:/FitBotAI/Dataset"
+    input_dir="./Dataset"
 ).load_data()
 
 # 2. Chunking setting
@@ -18,7 +18,7 @@ text_splitter = SentenceSplitter(chunk_size=512, chunk_overlap=50)
 
 # 3. Embedding model (gratis, jalan lokal)
 embed_model = HuggingFaceEmbedding(
-    model_name="BAAI/bge-m3"
+    model_name="BAAI/bge-small-en-v1.5"
 )
 
 Settings.text_splitter = text_splitter

@@ -1,5 +1,6 @@
 // ===========================
 // FitBotAI — Chat Logic
+// Typing effect + elegant white UI
 // ===========================
 
 const chatArea = document.getElementById('chatArea');
@@ -8,27 +9,6 @@ const welcomeContainer = document.getElementById('welcomeContainer');
 const messageInput = document.getElementById('messageInput');
 const btnSend = document.getElementById('btnSend');
 const btnClear = document.getElementById('btnClear');
-const suggestions = document.getElementById('suggestions');
-const bgParticles = document.getElementById('bgParticles');
-
-// ===========================
-// Background Particles
-// ===========================
-function createParticles() {
-    const count = 18;
-    for (let i = 0; i < count; i++) {
-        const particle = document.createElement('div');
-        particle.classList.add('particle');
-        const size = Math.random() * 200 + 60;
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${Math.random() * 100}%`;
-        particle.style.animationDuration = `${Math.random() * 20 + 15}s`;
-        particle.style.animationDelay = `${Math.random() * 10}s`;
-        bgParticles.appendChild(particle);
-    }
-}
-createParticles();
 
 // ===========================
 // Textarea Auto-resize
@@ -40,53 +20,24 @@ messageInput.addEventListener('input', () => {
 });
 
 // ===========================
-// Send Message
+// Helpers
 // ===========================
-function getTimeString() {
-    return new Date().toLocaleTimeString('id-ID', {
-        hour: '2-digit',
-        minute: '2-digit'
+function getTime() {
+    return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+}
+
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        chatArea.scrollTop = chatArea.scrollHeight;
     });
 }
 
-function createMessageElement(role, text) {
-    const group = document.createElement('div');
-    group.classList.add('message-group', role);
-
-    const avatar = document.createElement('div');
-    avatar.classList.add('message-avatar');
-    avatar.textContent = role === 'bot' ? '🏋️' : '👤';
-
-    const contentWrapper = document.createElement('div');
-
-    const bubble = document.createElement('div');
-    bubble.classList.add('message-bubble');
-    bubble.innerHTML = formatMessage(text);
-
-    const time = document.createElement('div');
-    time.classList.add('message-time');
-    time.textContent = getTimeString();
-
-    contentWrapper.appendChild(bubble);
-    contentWrapper.appendChild(time);
-
-    group.appendChild(avatar);
-    group.appendChild(contentWrapper);
-
-    return group;
-}
-
 function formatMessage(text) {
-    // Basic markdown-like formatting
     let html = text
-        // Bold
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        // Italic
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        // Line breaks
         .replace(/\n/g, '<br>');
 
-    // Convert lines starting with - to list items
     const lines = html.split('<br>');
     let inList = false;
     let result = [];
@@ -94,36 +45,68 @@ function formatMessage(text) {
     for (const line of lines) {
         const trimmed = line.trim();
         if (trimmed.startsWith('- ')) {
-            if (!inList) {
-                result.push('<ul>');
-                inList = true;
-            }
+            if (!inList) { result.push('<ul>'); inList = true; }
             result.push(`<li>${trimmed.substring(2)}</li>`);
         } else {
-            if (inList) {
-                result.push('</ul>');
-                inList = false;
-            }
-            if (trimmed) {
-                result.push(`<p>${trimmed}</p>`);
-            }
+            if (inList) { result.push('</ul>'); inList = false; }
+            if (trimmed) result.push(`<p>${trimmed}</p>`);
         }
     }
     if (inList) result.push('</ul>');
-
     return result.join('');
 }
 
-function createTypingIndicator() {
-    const container = document.createElement('div');
-    container.classList.add('typing-indicator');
-    container.id = 'typingIndicator';
+// ===========================
+// Create Message Elements
+// ===========================
+function addUserMessage(text) {
+    const row = document.createElement('div');
+    row.classList.add('message-row', 'user');
 
-    const avatar = document.createElement('div');
-    avatar.classList.add('message-avatar');
-    avatar.style.background = 'linear-gradient(135deg, #1d4ed8, #3b82f6)';
-    avatar.style.boxShadow = '0 4px 24px rgba(59, 130, 246, 0.2)';
-    avatar.textContent = '🏋️';
+    const label = document.createElement('div');
+    label.classList.add('message-label');
+    label.textContent = 'Kamu';
+
+    const bubble = document.createElement('div');
+    bubble.classList.add('message-bubble');
+    bubble.innerHTML = formatMessage(text);
+
+    const time = document.createElement('div');
+    time.classList.add('message-time');
+    time.textContent = getTime();
+
+    row.appendChild(label);
+    row.appendChild(bubble);
+    row.appendChild(time);
+
+    messagesWrapper.appendChild(row);
+    scrollToBottom();
+}
+
+function createBotRow() {
+    const row = document.createElement('div');
+    row.classList.add('message-row', 'bot');
+
+    const label = document.createElement('div');
+    label.classList.add('message-label');
+    label.textContent = 'FitBotAI';
+
+    const bubble = document.createElement('div');
+    bubble.classList.add('message-bubble');
+
+    row.appendChild(label);
+    row.appendChild(bubble);
+
+    return { row, bubble };
+}
+
+function createTypingIndicator() {
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('typing-indicator');
+
+    const label = document.createElement('div');
+    label.classList.add('message-label');
+    label.textContent = 'FitBotAI';
 
     const bubble = document.createElement('div');
     bubble.classList.add('typing-bubble');
@@ -134,42 +117,78 @@ function createTypingIndicator() {
         bubble.appendChild(dot);
     }
 
-    container.appendChild(avatar);
-    container.appendChild(bubble);
-
-    return container;
+    wrapper.appendChild(label);
+    wrapper.appendChild(bubble);
+    return wrapper;
 }
 
-function scrollToBottom() {
-    requestAnimationFrame(() => {
-        chatArea.scrollTop = chatArea.scrollHeight;
-    });
-}
+// ===========================
+// Typewriter Effect
+// ===========================
+function typewrite(bubbleEl, html, onDone) {
+    // We reveal the formatted HTML character-by-character.
+    // We need to handle HTML tags as atomic units so tags aren't broken.
+    bubbleEl.innerHTML = '';
 
-async function sendMessage(text) {
-    if (!text.trim()) return;
+    let pos = 0;
+    const cursorSpan = '<span class="tw-cursor"></span>';
 
-    // Hide welcome screen
-    if (welcomeContainer) {
-        welcomeContainer.classList.add('hidden');
+    function tick() {
+        if (pos < html.length) {
+            // If we're at a tag opening, jump to the end of the tag
+            if (html[pos] === '<') {
+                const closeIdx = html.indexOf('>', pos);
+                if (closeIdx !== -1) {
+                    pos = closeIdx + 1;
+                } else {
+                    pos++;
+                }
+            } else {
+                pos++;
+            }
+
+            bubbleEl.innerHTML = html.substring(0, pos) + cursorSpan;
+            scrollToBottom();
+
+            // Variable typing speed for natural feel
+            const speed = Math.random() * 12 + 8;
+            setTimeout(tick, speed);
+        } else {
+            // Done — remove cursor
+            bubbleEl.innerHTML = html;
+            scrollToBottom();
+            if (onDone) onDone();
+        }
     }
 
-    // Add user message
-    const userMsg = createMessageElement('user', text);
-    messagesWrapper.appendChild(userMsg);
-    scrollToBottom();
+    tick();
+}
+
+// ===========================
+// Send Message
+// ===========================
+let isSending = false;
+
+async function sendMessage(text) {
+    if (!text.trim() || isSending) return;
+    isSending = true;
+
+    // Hide welcome
+    if (welcomeContainer) welcomeContainer.classList.add('hidden');
+
+    // Show user message
+    addUserMessage(text);
 
     // Clear input
     messageInput.value = '';
     messageInput.style.height = 'auto';
     btnSend.disabled = true;
 
-    // Show typing indicator
+    // Show typing dots
     const typing = createTypingIndicator();
     messagesWrapper.appendChild(typing);
     scrollToBottom();
 
-    // Call API
     try {
         const res = await fetch('/api/chat', {
             method: 'POST',
@@ -178,60 +197,73 @@ async function sendMessage(text) {
         });
 
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
         const data = await res.json();
 
-        // Remove typing indicator
+        // Remove typing
         typing.remove();
 
-        // Add bot message
-        const botMsg = createMessageElement('bot', data.reply);
-        messagesWrapper.appendChild(botMsg);
-        scrollToBottom();
+        // Create bot message row (empty bubble)
+        const { row, bubble } = createBotRow();
+        messagesWrapper.appendChild(row);
+
+        const formatted = formatMessage(data.reply);
+
+        // Typewrite the answer
+        typewrite(bubble, formatted, () => {
+            // Add timestamp after done typing
+            const time = document.createElement('div');
+            time.classList.add('message-time');
+            time.textContent = getTime();
+            row.appendChild(time);
+
+            isSending = false;
+            messageInput.focus();
+        });
 
     } catch (err) {
         typing.remove();
-        const errorMsg = createMessageElement('bot', 'Maaf, terjadi kesalahan koneksi. Coba lagi ya! 🙏');
-        messagesWrapper.appendChild(errorMsg);
+
+        const { row, bubble } = createBotRow();
+        bubble.innerHTML = 'Maaf, terjadi kesalahan koneksi. Coba lagi ya! 🙏';
+        messagesWrapper.appendChild(row);
+
+        const time = document.createElement('div');
+        time.classList.add('message-time');
+        time.textContent = getTime();
+        row.appendChild(time);
+
         scrollToBottom();
+        isSending = false;
     }
 }
 
 // ===========================
 // Event Listeners
 // ===========================
+btnSend.addEventListener('click', () => sendMessage(messageInput.value));
 
-// Send button
-btnSend.addEventListener('click', () => {
-    sendMessage(messageInput.value);
-});
-
-// Enter to send (Shift+Enter for new line)
 messageInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        if (messageInput.value.trim()) {
+        if (messageInput.value.trim() && !isSending) {
             sendMessage(messageInput.value);
         }
     }
 });
 
-// Suggestion chips
 document.querySelectorAll('.suggestion-chip').forEach(chip => {
     chip.addEventListener('click', () => {
-        const query = chip.getAttribute('data-query');
-        sendMessage(query);
+        sendMessage(chip.getAttribute('data-query'));
     });
 });
 
-// Clear chat
 btnClear.addEventListener('click', () => {
     messagesWrapper.innerHTML = '';
     welcomeContainer.classList.remove('hidden');
     messageInput.value = '';
     messageInput.style.height = 'auto';
     btnSend.disabled = true;
+    isSending = false;
 });
 
-// Focus input on load
 messageInput.focus();
