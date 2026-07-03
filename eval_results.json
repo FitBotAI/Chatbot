@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-07-03 20:31:36",
+  "total_questions": 10,
+  "results": [
+    {
+      "mode": "zero_shot",
+      "average": {
+        "faithfulness": 0.6371,
+        "semantic_similarity": 0.8518,
+        "answer_relevance": 0.8111
+      },
+      "details": [
+        {
+          "question": "Berapa repetisi dan set yang ideal untuk membesarkan otot (hipertrofi)?",
+          "ground_truth": "Untuk tujuan hipertrofi atau pembesaran otot, repetisi yang ideal adalah 6-12 repetisi dengan 3-5 set, menggunakan intensitas 65-85% dari 1RM, dengan waktu istirahat antar set 60-90 detik.",
+          "answer": "Halo! Saya senang membantu kamu mencapai tujuan fitnessmu.\n\nUntuk membesarkan otot (hipertrofi), kamu perlu melakukan latihan dengan intensitas yang tepat. Berdasarkan informasi di dokumen, repetisi dan set yang ideal untuk hipertrofi adalah:\n\n- Repetisi: 6-12 kali\n- Set: 3-5 kali\n\nNamun, perlu diingat bahwa intensitas latihan juga sangat penting. Untuk hipertrofi, kamu perlu melakukan latihan dengan intensitas 65-85% dari 1RM (1 Repetisi Maksimal). Artinya, kamu perlu mengangkat beban yang cukup berat untuk mengaktifkan otot, tetapi tidak terlalu berat sehingga kamu tidak bisa melakukan repetisi yang optimal.\n\nJadi, untuk membesarkan otot, kamu perlu melakukan latihan dengan repetisi 6-12 kali, set 3-5 kali, dan intensitas 65-85% dari 1RM. Ingatlah untuk selalu melakukan latihan dengan teknik yang benar dan tidak terlalu berat sehingga kamu tidak cedera.",
+          "metrics": {
+            "faithfulness": 0.6,
+            "semantic_similarity": 0.8592,
+            "answer_relevance": 0.8541
+          }
+        },
+        {
+          "question": "Gerakan apa yang cocok untuk latihan dada bagi pemula?",
+          "ground_truth": "Untuk pemula, gerakan latihan dada yang cocok adalah Chest Press Machine karena lebih stabil, dengan 3 set dan 10-12 repetisi. Push Up juga bisa dilakukan sebagai latihan beban tubuh dengan 3-4 set dan 10-20 repetisi.",
+          "answer": "Berdasarkan dokumen \"Panduan Repetisi Set Latihan Gym\" pada halaman 1, saya menemukan beberapa gerakan yang cocok untuk latihan dada bagi pemula. Berikut adalah beberapa opsi:\n\n1. Chest Press Machine: 3 set dengan 10-12 repetisi. Gerakan ini cocok untuk pemula karena lebih stabil dan mudah dilakukan.\n2. Push Up: 3-4 set dengan 10-20 repetisi. Latihan beban tubuh ini juga cocok untuk pemula dan dapat digunakan sebagai pemanasan.\n\nNamun, perlu diingat bahwa sebelum melakukan latihan, pastikan Anda telah melakukan pemanasan yang cukup dan memahami teknik gerakan yang benar untuk menghindari cedera.",
+          "metrics": {
+            "faithfulness": 1.0,
+            "semantic_similarity": 0.9096,
+            "answer_relevance": 0.7833
+          }
+        },
+        {
+          "question": "Berapa repetisi untuk latihan kekuatan (strength)?",
+          "ground_truth": "Untuk tujuan kekuatan maksimal, repetisi yang digunakan adalah 1-5 repetisi dengan 3-5 set, menggunakan intensitas 85-100% dari 1RM, dengan waktu istirahat antar set 2-5 menit.",
+          "answer": "Untuk latihan kekuatan (strength), repetisi yang ideal adalah antara 1-5 repetisi. Ini sesuai dengan informasi di dokumen yang menyebutkan bahwa untuk tujuan kekuatan maksimal, repetisi yang ideal adalah 1-5, dengan 3-5 set dan intensitas 85-100% dari 1RM (1 Repetition Maximum).",
+          "metrics": {
+            "faithfulness": 0.8,
+            "semantic_similarity": 0.8967,
+            "answer_relevance": 0.8383
+          }
+        },
+        {
+          "question": "Apa itu progressive overload dalam latihan gym?",
+          "ground_truth": "Progressive overload adalah prinsip meningkatkan beban, repetisi, atau jumlah set secara bertahap agar otot terus beradaptasi dan berkembang.",
+          "answer": "Halo! Saya senang membantu kamu memahami konsep progressive overload dalam latihan gym.\n\nDalam dokumen yang saya baca, progressive overload dijelaskan sebagai prinsip penting dalam menentukan repetisi dan set latihan. Prinsip ini berarti meningkatkan beban, repetisi, atau jumlah set secara bertahap agar otot terus beradaptasi dan berkembang.\n\nDengan progressive overload, kamu dapat meningkatkan kemampuan otot secara periodik. Hal ini dilakukan dengan memberikan beban latihan yang melebihi yang biasa diterima aktivitas sehari-hari. Dengan demikian, otot akan berkontraksi semaksimal mungkin, sehingga dapat merangsang adaptasi fisiologis yang dapat meningkatkan kekuatan dan daya tahan.\n\nJadi, progressive overload adalah cara untuk meningkatkan kemampuan otot dengan memberikan beban yang lebih berat secara bertahap, sehingga otot dapat berkembang dan menjadi lebih kuat.",
+          "metrics": {
+            "faithfulness": 0.6,
+            "semantic_similarity": 0.8707,
+            "answer_relevance": 0.8104
+          }
+        },
+        {
+          "question": "Bagaimana jadwal latihan gym per minggu yang direkomendasikan?",
+          "ground_truth": "Contoh pembagian jadwal latihan mingguan: Senin (Dada & Triceps), Selasa (Punggung & Biceps), Rabu (Istirahat/Kardio Ringan), Kamis (Kaki), Jumat (Bahu & Core), Sabtu (Full Body/Kardio), Minggu (Istirahat Total).",
+          "answer": "Halo! Saya senang membantu kamu dengan jadwal latihan gym per minggu yang direkomendasikan.\n\nDari dokumen yang saya baca, saya menemukan contoh jadwal latihan gym per minggu yang direkomendasikan. Berikut adalah contoh jadwal tersebut:\n\nHari | Fokus Latihan\n-----|-------------\nSenin | Dada (Chest) & Triceps\nSelasa | Punggung (Back) & Biceps\nRabu | Istirahat / Kardio Ringan\nKamis | Kaki (Legs)\nJumat | Bahu (Shoulder) & Core\nSabtu | Full Body / Kardio\nMinggu | Istirahat Total\n\nJadwal ini direkomendasikan untuk membantu kamu mencapai tujuan fitness kamu dengan cara yang sistematis dan efektif. Setiap hari, kamu akan fokus pada otot yang berbeda-beda, sehingga kamu dapat mengembangkan kekuatan dan massa otot secara merata.\n\nNamun, perlu diingat bahwa jadwal ini hanya contoh dan dapat disesuaikan dengan kebutuhan dan tujuan kamu sendiri. Pastikan kamu untuk mendengarkan tubuh kamu dan tidak melakukan latihan yang terlalu berat atau berlebihan.\n\nJika kamu memiliki pertanyaan lebih lanjut atau ingin mengetahui lebih banyak tentang jadwal latihan ini, jangan ragu untuk bertanya!",
+          "metrics": {
+            "faithfulness": 0.875,
+            "semantic_similarity": 0.8175,
+            "answer_relevance": 0.7916
+          }
+        },
+        {
+          "question": "Berapa lama waktu istirahat antar set untuk hipertrofi?",
+          "ground_truth": "Waktu istirahat antar set untuk hipertrofi adalah 60-90 detik. Sementara untuk latihan kekuatan maksimal memerlukan istirahat lebih lama yaitu 2-5 menit.",
+          "answer": "Menurut dokumen yang saya baca, waktu istirahat antar set untuk hipertrofi adalah 60-90 detik. Ini juga disebutkan pada halaman 3 dari dokumen \"Panduan Repetisi Set Latihan Gym.pdf\" sebagai salah satu prinsip penting dalam menentukan repetisi dan set.",
+          "metrics": {
+            "faithfulness": 0.6,
+            "semantic_similarity": 0.8699,
+            "answer_relevance": 0.7986
+          }
+        },
+        {
+          "question": "Berapa set dan repetisi untuk Squat pada latihan kaki?",
+          "ground_truth": "Squat (Barbell/Smith Machine) dilakukan dengan 3-5 set dan 8-12 repetisi. Ini adalah gerakan utama kaki yang melatih quadriceps dan glutes.",
+          "answer": "Squat adalah salah satu latihan kaki yang sangat penting untuk mengembangkan kekuatan dan massa otot kaki. Berdasarkan informasi di dokumen, untuk latihan Squat, Anda dapat melakukan 3-5 set dengan 8-12 repetisi. Pastikan Anda untuk memulai dengan beban yang sesuai dan meningkatkan secara bertahap untuk mencapai tujuan kekuatan maksimal atau hipertrofi. Jangan lupa untuk memperhatikan teknik yang benar dan istirahat antar set yang tepat untuk mendapatkan hasil yang optimal.",
+          "metrics": {
+            "faithfulness": 0.6,
+            "semantic_similarity": 0.862,
+            "answer_relevance": 0.8735
+          }
+        },
+        {
+          "question": "Apakah urutan latihan otot penting? Otot mana yang harus dilatih lebih dulu?",
+          "ground_truth": "Urutan latihan sangat penting. Latih otot besar terlebih dahulu seperti kaki, dada, dan punggung, sebelum melatih otot kecil seperti bahu, lengan, dan perut.",
+          "answer": "Halo! Saya senang membantu kamu dengan pertanyaan tentang latihan otot.\n\nDari dokumen yang saya baca, saya tidak menemukan informasi yang secara spesifik menjelaskan urutan latihan otot yang penting. Namun, saya dapat menyimpulkan bahwa latihan otot yang efektif harus dilakukan secara teratur dan terukur, serta diimbangi dengan pengaturan pola makan yang baik, istirahat cukup, dan manajemen stres yang bagus.\n\nDalam dokumen, disebutkan bahwa latihan beban dapat membantu meningkatkan kekuatan otot, kontrol, keseimbangan, dan koordinasi. Selain itu, latihan beban juga dapat membantu mengontrol berat badan dan meningkatkan penampilan.\n\nDalam hal urutan latihan otot, saya tidak menemukan informasi yang spesifik tentang mana otot yang harus dilatih lebih dulu. Namun, saya dapat menyimpulkan bahwa latihan otot harus dilakukan secara sistematis dan terstruktur, dengan memperhatikan kekuatan dan fleksibilitas otot.\n\nDalam dokumen, disebutkan bahwa ada empat macam kontraksi otot, yaitu isotonik, isometrik, eksentrik, dan isokinetik. Masing-masing jenis kontraksi otot memiliki tujuan yang berbeda-beda, seperti meningkatkan kekuatan, fleksibilitas, atau kecepatan.\n\nDalam kesimpulan, saya tidak menemukan informasi yang spesifik tentang urutan latihan otot yang penting. Namun, saya dapat menyimpulkan bahwa latihan otot harus dilakukan secara teratur, terukur, dan diimbangi dengan pengaturan pola makan yang baik, istirahat cukup, dan manajemen stres yang bagus.",
+          "metrics": {
+            "faithfulness": 0.125,
+            "semantic_similarity": 0.7279,
+            "answer_relevance": 0.7515
+          }
+        },
+        {
+          "question": "Berapa repetisi yang cocok untuk latihan daya tahan otot?",
+          "ground_truth": "Untuk tujuan daya tahan otot (endurance), repetisi yang digunakan adalah 12-20 repetisi dengan 2-4 set, menggunakan intensitas 50-65% dari 1RM, dengan waktu istirahat 30-60 detik.",
+          "answer": "Menurut informasi di dokumen, untuk latihan daya tahan otot, repetisi yang cocok adalah antara 12-20 repetisi. Selain itu, intensitas yang ideal untuk daya tahan otot adalah 50-65% dari 1RM (1 Repetisi Maksimal), dan istirahat antar set sekitar 30-60 detik. Jadi, untuk latihan daya tahan otot, kamu bisa melakukan 12-20 repetisi dengan intensitas 50-65% 1RM, dan istirahat selama 30-60 detik antar set.",
+          "metrics": {
+            "faithfulness": 0.6,
+            "semantic_similarity": 0.8654,
+            "answer_relevance": 0.8276
+          }
+        },
+        {
+          "question": "Gerakan apa yang digunakan untuk melatih otot perut (core)?",
+          "ground_truth": "Gerakan untuk melatih otot perut (core) meliputi: Plank (3 set, 20-60 detik tahan) untuk stabilitas, Crunch (3-4 set, 15-25 repetisi) untuk rectus abdominis bagian atas, Leg Raise (3 set, 12-20 repetisi) untuk perut bagian bawah, dan Russian Twist (3 set, 15-20 per sisi) untuk otot oblique.",
+          "answer": "Berdasarkan dokumen \"dasarlatihanbeban.pdf\" pada halaman 20, gerakan yang digunakan untuk melatih otot perut (core) adalah latihan crunch. Latihan crunch melibatkan otot perut (rectus abdominis) dan lebih terfokus pada otot perut bagian atas.\n\nDalam latihan crunch, posisi tangan berada dibelakang kepala, dan kontraksikan otot perut dengan cara mengangkat bahu dan punggung bagian atas dari lantai. Tahan posisi ini beberapa detik sebelum punggung diturunkan pada posisi awal dengan pelan-pelan.\n\nOtot utama yang digunakan dalam latihan crunch adalah rectus abdominis (upper fibers), sedangkan otot pendukungnya adalah external oblique, internal oblique, transversus abdominis, dan serratus anterior.\n\nJadi, jawaban dari pertanyaan tersebut adalah latihan crunch.",
+          "metrics": {
+            "faithfulness": 0.5714,
+            "semantic_similarity": 0.8387,
+            "answer_relevance": 0.7821
+          }
+        }
+      ]
+    },
+    {
+      "mode": "few_shot",
+      "average": {
+        "faithfulness": 0.6021,
+        "semantic_similarity": 0.8632,
+        "answer_relevance": 0.8199
+      },
+      "details": [
+        {
+          "question": "Berapa repetisi dan set yang ideal untuk membesarkan otot (hipertrofi)?",
+          "ground_truth": "Untuk tujuan hipertrofi atau pembesaran otot, repetisi yang ideal adalah 6-12 repetisi dengan 3-5 set, menggunakan intensitas 65-85% dari 1RM, dengan waktu istirahat antar set 60-90 detik.",
+          "answer": "Untuk membesarkan otot (hipertrofi), disarankan melakukan 3-5 set dengan repetisi 6-12. Ini akan memberikan stres metabolik yang cukup pada otot untuk memicu pertumbuhan otot. Pastikan untuk melakukan istirahat 60-90 detik antar set untuk memungkinkan otot beristirahat dan beradaptasi.",
+          "metrics": {
+            "faithfulness": 0.8,
+            "semantic_similarity": 0.8157,
+            "answer_relevance": 0.7929
+          }
+        },
+        {
+          "question": "Gerakan apa yang cocok untuk latihan dada bagi pemula?",
+          "ground_truth": "Untuk pemula, gerakan latihan dada yang cocok adalah Chest Press Machine karena lebih stabil, dengan 3 set dan 10-12 repetisi. Push Up juga bisa dilakukan sebagai latihan beban tubuh dengan 3-4 set dan 10-20 repetisi.",
+          "answer": "Gerakan yang cocok untuk latihan dada bagi pemula adalah Chest Press Machine. Ini karena Chest Press Machine lebih stabil dan aman dibandingkan dengan gerakan lainnya, seperti Bench Press (Barbell/Dumbbell) atau Incline Dumbbell Press. Selain itu, Chest Press Machine juga lebih mudah dioperasikan dan memungkinkan pemula untuk fokus pada gerakan yang benar tanpa harus khawatir tentang beban yang terlalu berat.",
+          "metrics": {
+            "faithfulness": 0.6,
+            "semantic_similarity": 0.903,
+            "answer_relevance": 0.7329
+          }
+        },
+        {
+          "question": "Berapa repetisi untuk latihan kekuatan (strength)?",
+          "ground_truth": "Untuk tujuan kekuatan maksimal, repetisi yang digunakan adalah 1-5 repetisi dengan 3-5 set, menggunakan intensitas 85-100% dari 1RM, dengan waktu istirahat antar set 2-5 menit.",
+          "answer": "Untuk latihan kekuatan (strength), disarankan melakukan 1 - 5 repetisi per set. Ini akan membantu meningkatkan kekuatan otot dan memaksimalkan intensitas latihan.",
+          "metrics": {
+            "faithfulness": 0.4,
+            "semantic_similarity": 0.842,
+            "answer_relevance": 0.8876
+          }
+        },
+        {
+          "question": "Apa itu progressive overload dalam latihan gym?",
+          "ground_truth": "Progressive overload adalah prinsip meningkatkan beban, repetisi, atau jumlah set secara bertahap agar otot terus beradaptasi dan berkembang.",
+          "answer": "Progressive overload adalah prinsip penting dalam latihan gym yang melibatkan peningkatan beban, repetisi, atau jumlah set secara bertahap untuk memaksimalkan adaptasi otot dan meningkatkan kekuatan dan daya tahan. Dengan demikian, otot terus beradaptasi dan berkembang untuk menangani beban yang lebih berat. Prinsip ini sangat penting untuk mencapai hasil latihan yang optimal dan mencegah stagnasi.",
+          "metrics": {
+            "faithfulness": 0.6,
+            "semantic_similarity": 0.9015,
+            "answer_relevance": 0.8035
+          }
+        },
+        {
+          "question": "Bagaimana jadwal latihan gym per minggu yang direkomendasikan?",
+          "ground_truth": "Contoh pembagian jadwal latihan mingguan: Senin (Dada & Triceps), Selasa (Punggung & Biceps), Rabu (Istirahat/Kardio Ringan), Kamis (Kaki), Jumat (Bahu & Core), Sabtu (Full Body/Kardio), Minggu (Istirahat Total).",
+          "answer": "Jadwal latihan gym per minggu yang direkomendasikan adalah sebagai berikut:\n\n- Senin: Fokus pada latihan dada (Chest) dan triceps.\n- Selasa: Fokus pada latihan punggung (Back) dan biceps.\n- Rabu: Istirahat atau kardio ringan.\n- Kamis: Fokus pada latihan kaki (Legs).\n- Jumat: Fokus pada latihan bahu (Shoulder) dan core.\n- Sabtu: Latihan full body atau kardio.\n- Minggu: Istirahat total.\n\nNamun, perlu diingat bahwa jadwal latihan ini dapat disesuaikan dengan kebutuhan dan kemampuan individu. Pastikan untuk mendengarkan tubuh dan tidak melampaui batas kelebihan latihan.",
+          "metrics": {
+            "faithfulness": 0.875,
+            "semantic_similarity": 0.8553,
+            "answer_relevance": 0.808
+          }
+        },
+        {
+          "question": "Berapa lama waktu istirahat antar set untuk hipertrofi?",
+          "ground_truth": "Waktu istirahat antar set untuk hipertrofi adalah 60-90 detik. Sementara untuk latihan kekuatan maksimal memerlukan istirahat lebih lama yaitu 2-5 menit.",
+          "answer": "Untuk hipertrofi, waktu istirahat antar set yang ideal adalah 60-90 detik. Ini akan memberikan otot waktu yang cukup untuk beradaptasi dan berkembang tanpa overtraining.",
+          "metrics": {
+            "faithfulness": 0.6,
+            "semantic_similarity": 0.8766,
+            "answer_relevance": 0.8106
+          }
+        },
+        {
+          "question": "Berapa set dan repetisi untuk Squat pada latihan kaki?",
+          "ground_truth": "Squat (Barbell/Smith Machine) dilakukan dengan 3-5 set dan 8-12 repetisi. Ini adalah gerakan utama kaki yang melatih quadriceps dan glutes.",
+          "answer": "Untuk Squat pada latihan kaki, disarankan melakukan 3-5 set dengan repetisi 8-12. Gerakan ini merupakan gerakan utama kaki yang melatih quadriceps dan glutes. Pastikan Anda melakukan teknik yang benar dan tidak terlalu berat untuk menghindari cedera.",
+          "metrics": {
+            "faithfulness": 0.8,
+            "semantic_similarity": 0.9327,
+            "answer_relevance": 0.8839
+          }
+        },
+        {
+          "question": "Apakah urutan latihan otot penting? Otot mana yang harus dilatih lebih dulu?",
+          "ground_truth": "Urutan latihan sangat penting. Latih otot besar terlebih dahulu seperti kaki, dada, dan punggung, sebelum melatih otot kecil seperti bahu, lengan, dan perut.",
+          "answer": "Urutan latihan otot memang penting untuk mencapai hasil yang optimal. Berdasarkan dokumen yang saya baca, tidak ada informasi spesifik tentang urutan latihan otot yang harus dilakukan. Namun, secara umum, latihan otot harus dilakukan secara teratur dan terukur, dengan memperhatikan intensitas dan frekuensi latihan.\n\nDalam beberapa kasus, seperti latihan kekuatan, disarankan untuk memulai dengan latihan otot yang lebih besar, seperti otot dada dan bahu, sebelum melanjutkan ke otot yang lebih kecil. Namun, ini tidak berlaku untuk semua jenis latihan dan individu.\n\nSaya sarankan Anda untuk berkonsultasi dengan seorang pelatih atau dokter untuk menentukan urutan latihan otot yang paling sesuai dengan kebutuhan dan tujuan Anda.",
+          "metrics": {
+            "faithfulness": 0.375,
+            "semantic_similarity": 0.8212,
+            "answer_relevance": 0.8669
+          }
+        },
+        {
+          "question": "Berapa repetisi yang cocok untuk latihan daya tahan otot?",
+          "ground_truth": "Untuk tujuan daya tahan otot (endurance), repetisi yang digunakan adalah 12-20 repetisi dengan 2-4 set, menggunakan intensitas 50-65% dari 1RM, dengan waktu istirahat 30-60 detik.",
+          "answer": "Untuk latihan daya tahan otot, disarankan melakukan 12-20 repetisi per set. Ini dapat membantu meningkatkan kemampuan otot untuk berkontraksi secara berulang-ulang tanpa kelelahan. Selain itu, istirahat antar set sekitar 30-60 detik juga dapat membantu meningkatkan daya tahan otot.",
+          "metrics": {
+            "faithfulness": 0.4,
+            "semantic_similarity": 0.827,
+            "answer_relevance": 0.8082
+          }
+        },
+        {
+          "question": "Gerakan apa yang digunakan untuk melatih otot perut (core)?",
+          "ground_truth": "Gerakan untuk melatih otot perut (core) meliputi: Plank (3 set, 20-60 detik tahan) untuk stabilitas, Crunch (3-4 set, 15-25 repetisi) untuk rectus abdominis bagian atas, Leg Raise (3 set, 12-20 repetisi) untuk perut bagian bawah, dan Russian Twist (3 set, 15-20 per sisi) untuk otot oblique.",
+          "answer": "Gerakan yang digunakan untuk melatih otot perut (core) adalah Crunch. Crunch melibatkan otot perut (rectus abdominis) dan lebih terfokus pada otot perut bagian atas. Otot utama yang digunakan adalah Rectus abdominis (upper fibers), sedangkan otot pendukungnya adalah External oblique, internal oblique, transversus abdominis, dan serratus Anterior.",
+          "metrics": {
+            "faithfulness": 0.5714,
+            "semantic_similarity": 0.8572,
+            "answer_relevance": 0.8048
+          }
+        }
+      ]
+    }
+  ]
+}

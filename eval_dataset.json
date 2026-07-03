@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Berapa repetisi dan set yang ideal untuk membesarkan otot (hipertrofi)?",
+    "ground_truth": "Untuk tujuan hipertrofi atau pembesaran otot, repetisi yang ideal adalah 6-12 repetisi dengan 3-5 set, menggunakan intensitas 65-85% dari 1RM, dengan waktu istirahat antar set 60-90 detik.",
+    "context_keywords": ["hipertrofi", "6-12", "3-5 set", "65-85%", "60-90 detik"]
+  },
+  {
+    "question": "Gerakan apa yang cocok untuk latihan dada bagi pemula?",
+    "ground_truth": "Untuk pemula, gerakan latihan dada yang cocok adalah Chest Press Machine karena lebih stabil, dengan 3 set dan 10-12 repetisi. Push Up juga bisa dilakukan sebagai latihan beban tubuh dengan 3-4 set dan 10-20 repetisi.",
+    "context_keywords": ["chest press machine", "pemula", "stabil", "push up", "3 set"]
+  },
+  {
+    "question": "Berapa repetisi untuk latihan kekuatan (strength)?",
+    "ground_truth": "Untuk tujuan kekuatan maksimal, repetisi yang digunakan adalah 1-5 repetisi dengan 3-5 set, menggunakan intensitas 85-100% dari 1RM, dengan waktu istirahat antar set 2-5 menit.",
+    "context_keywords": ["kekuatan", "1-5 repetisi", "85-100%", "2-5 menit", "strength"]
+  },
+  {
+    "question": "Apa itu progressive overload dalam latihan gym?",
+    "ground_truth": "Progressive overload adalah prinsip meningkatkan beban, repetisi, atau jumlah set secara bertahap agar otot terus beradaptasi dan berkembang.",
+    "context_keywords": ["progressive overload", "tingkatkan beban", "bertahap", "otot beradaptasi", "berkembang"]
+  },
+  {
+    "question": "Bagaimana jadwal latihan gym per minggu yang direkomendasikan?",
+    "ground_truth": "Contoh pembagian jadwal latihan mingguan: Senin (Dada & Triceps), Selasa (Punggung & Biceps), Rabu (Istirahat/Kardio Ringan), Kamis (Kaki), Jumat (Bahu & Core), Sabtu (Full Body/Kardio), Minggu (Istirahat Total).",
+    "context_keywords": ["jadwal", "mingguan", "senin", "dada", "triceps", "punggung", "kaki", "istirahat"]
+  },
+  {
+    "question": "Berapa lama waktu istirahat antar set untuk hipertrofi?",
+    "ground_truth": "Waktu istirahat antar set untuk hipertrofi adalah 60-90 detik. Sementara untuk latihan kekuatan maksimal memerlukan istirahat lebih lama yaitu 2-5 menit.",
+    "context_keywords": ["istirahat", "60-90 detik", "hipertrofi", "2-5 menit", "kekuatan"]
+  },
+  {
+    "question": "Berapa set dan repetisi untuk Squat pada latihan kaki?",
+    "ground_truth": "Squat (Barbell/Smith Machine) dilakukan dengan 3-5 set dan 8-12 repetisi. Ini adalah gerakan utama kaki yang melatih quadriceps dan glutes.",
+    "context_keywords": ["squat", "3-5 set", "8-12 repetisi", "quadriceps", "glutes"]
+  },
+  {
+    "question": "Apakah urutan latihan otot penting? Otot mana yang harus dilatih lebih dulu?",
+    "ground_truth": "Urutan latihan sangat penting. Latih otot besar terlebih dahulu seperti kaki, dada, dan punggung, sebelum melatih otot kecil seperti bahu, lengan, dan perut.",
+    "context_keywords": ["urutan latihan", "otot besar", "otot kecil", "kaki", "dada", "punggung", "bahu", "lengan"]
+  },
+  {
+    "question": "Berapa repetisi yang cocok untuk latihan daya tahan otot?",
+    "ground_truth": "Untuk tujuan daya tahan otot (endurance), repetisi yang digunakan adalah 12-20 repetisi dengan 2-4 set, menggunakan intensitas 50-65% dari 1RM, dengan waktu istirahat 30-60 detik.",
+    "context_keywords": ["daya tahan", "endurance", "12-20 repetisi", "2-4 set", "50-65%"]
+  },
+  {
+    "question": "Gerakan apa yang digunakan untuk melatih otot perut (core)?",
+    "ground_truth": "Gerakan untuk melatih otot perut (core) meliputi: Plank (3 set, 20-60 detik tahan) untuk stabilitas, Crunch (3-4 set, 15-25 repetisi) untuk rectus abdominis bagian atas, Leg Raise (3 set, 12-20 repetisi) untuk perut bagian bawah, dan Russian Twist (3 set, 15-20 per sisi) untuk otot oblique.",
+    "context_keywords": ["plank", "crunch", "leg raise", "russian twist", "core", "perut", "oblique"]
+  }
+]

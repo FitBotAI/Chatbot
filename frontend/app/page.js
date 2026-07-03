@@ -1,8 +1,13 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 
-/* ─── Formatter ─── */
+function generateSessionId() {
+  return Math.random().toString(36).substring(2, 15);
+}
+
 function fmt(text) {
   let h = text
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
@@ -27,30 +32,25 @@ function fmt(text) {
   return out.join("");
 }
 
-function now() {
-  return new Date().toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+function timestamp() {
+  return new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
 }
 
 const SUGGESTIONS = [
   { label: "Gerakan pemula", q: "Gerakan apa yang bagus untuk pemula?" },
   { label: "Pola makan otot", q: "Bagaimana pola makan untuk membentuk otot?" },
-  { label: "Frekuensi latihan", q: "Berapa kali seminggu harus latihan?" }
+  { label: "Frekuensi latihan", q: "Berapa kali seminggu harus latihan?" },
 ];
 
-/* ─── Typewriter ─── */
 function Typewriter({ html, onDone }) {
   const ref = useRef(null);
 
   useEffect(() => {
     if (!ref.current) return;
     const el = ref.current;
-    const chatContainer = el.closest(".chat-messages");
-
+    const container = el.closest(".chat-messages");
     let pos = 0;
-    let raf;
+    let timer;
 
     function tick() {
       if (pos < html.length) {
@@ -61,47 +61,75 @@ function Typewriter({ html, onDone }) {
           pos++;
         }
         el.innerHTML = html.substring(0, pos) + '<span class="tw-cursor"></span>';
-        if (chatContainer) chatContainer.scrollTop = chatContainer.scrollHeight;
-        raf = setTimeout(tick, Math.random() * 12 + 5);
+        if (container) container.scrollTop = container.scrollHeight;
+        timer = setTimeout(tick, Math.random() * 12 + 5);
       } else {
         el.innerHTML = html;
-        if (chatContainer) chatContainer.scrollTop = chatContainer.scrollHeight;
+        if (container) container.scrollTop = container.scrollHeight;
         if (onDone) onDone();
       }
     }
 
     tick();
-    return () => clearTimeout(raf);
+    return () => clearTimeout(timer);
   }, [html, onDone]);
 
   return <div ref={ref} className="msg-bubble" />;
 }
 
-/* ─── Main ─── */
-export default function Home() {
+export default function ChatPage() {
+  const router = useRouter();
+  const [sessionId, setSessionId] = useState("");
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [showWelcome, setShowWelcome] = useState(true);
   const [typingId, setTypingId] = useState(null);
+  const [mode, setMode] = useState("zero_shot");
   const chatRef = useRef(null);
 
-  const scrollBottom = useCallback(() => {
-    if (chatRef.current) {
-      requestAnimationFrame(() => {
-        chatRef.current.scrollTop = chatRef.current.scrollHeight;
-      });
+  useEffect(() => {
+    const existing = sessionStorage.getItem("fitbot_session_id");
+    if (existing) {
+      setSessionId(existing);
+      const savedMsgs = sessionStorage.getItem("fitbot_messages");
+      if (savedMsgs) {
+        try {
+          const parsed = JSON.parse(savedMsgs);
+          if (parsed.length > 0) {
+            setMessages(parsed);
+            setShowWelcome(false);
+          }
+        } catch (e) {}
+      }
+    } else {
+      const id = generateSessionId();
+      sessionStorage.setItem("fitbot_session_id", id);
+      setSessionId(id);
     }
   }, []);
 
-  useEffect(scrollBottom, [messages, scrollBottom]);
+  useEffect(() => {
+    if (messages.length > 0) {
+      const toSave = messages.filter((m) => m.role !== "loading");
+      sessionStorage.setItem("fitbot_messages", JSON.stringify(toSave));
+    }
+  }, [messages]);
+
+  const scrollBottom = useCallback(() => {
+    requestAnimationFrame(() => {
+      if (chatRef.current) chatRef.current.scrollTop = chatRef.current.scrollHeight;
+    });
+  }, []);
+
+  useEffect(() => { scrollBottom(); }, [messages, scrollBottom]);
 
   async function send(text) {
     if (!text.trim() || sending) return;
     setSending(true);
     setShowWelcome(false);
 
-    const userMsg = { id: Date.now(), role: "user", text, time: now() };
+    const userMsg = { id: Date.now(), role: "user", text, time: timestamp(), mode };
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
 
@@ -112,7 +140,7 @@ export default function Home() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({ message: text, mode, session_id: sessionId }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
@@ -121,7 +149,7 @@ export default function Home() {
       setMessages((prev) =>
         prev
           .filter((m) => m.id !== loadingId)
-          .concat({ id: botId, role: "bot", text: data.reply, time: now() })
+          .concat({ id: botId, role: "bot", text: data.reply, time: timestamp(), mode: data.mode })
       );
       setTypingId(botId);
     } catch {
@@ -132,7 +160,7 @@ export default function Home() {
             id: Date.now() + 3,
             role: "bot",
             text: "Koneksi terputus. Silakan periksa jaringan Anda.",
-            time: now(),
+            time: timestamp(),
             instant: true,
           })
       );
@@ -145,7 +173,18 @@ export default function Home() {
     setSending(false);
   }
 
-  function resetSession() {
+  async function goHome() {
+    if (sessionId) {
+      await fetch("/api/reset-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId }),
+      }).catch(() => {});
+    }
+    const newId = generateSessionId();
+    sessionStorage.setItem("fitbot_session_id", newId);
+    sessionStorage.removeItem("fitbot_messages");
+    setSessionId(newId);
     setMessages([]);
     setShowWelcome(true);
     setTypingId(null);
@@ -154,40 +193,40 @@ export default function Home() {
 
   return (
     <>
-      <div className="bg-ambient"></div>
-      
+      <div className="bg-ambient" />
       <div className="app-window">
-        {/* ================= HEADER ================= */}
+
         <header className="chat-header">
           <div className="brand-wrapper">
             <div className="brand-icon">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
               </svg>
             </div>
             <span className="chat-title">FitBotAI</span>
           </div>
 
           <div className="header-actions">
-            {!showWelcome ? (
-              <>
-                <div className="session-badge">Active Session</div>
-                <button className="btn-reset" onClick={resetSession}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M15 18l-6-6 6-6" />
-                  </svg>
-                  Back to Home
-                </button>
-              </>
-            ) : (
-              <div className="session-badge" style={{background: 'rgba(255,255,255,0.05)', color: 'var(--text-muted)', border: '1px solid rgba(255,255,255,0.1)', boxShadow: 'none'}}>
-                Ready
-              </div>
+            <Link href="/evaluation" className="btn-nav-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              Evaluasi
+            </Link>
+            {!showWelcome && (
+              <button className="btn-nav-primary" onClick={goHome}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                Home
+              </button>
             )}
           </div>
         </header>
 
-        {/* ================= CHAT AREA ================= */}
         <div className="chat-messages" ref={chatRef}>
           {showWelcome && (
             <div className="welcome-overlay">
@@ -202,14 +241,18 @@ export default function Home() {
               return (
                 <div key={m.id} className="msg-wrapper bot">
                   <div className="avatar bot">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="11" width="18" height="10" rx="2" />
+                      <circle cx="12" cy="5" r="2" />
+                      <path d="M12 7v4" />
+                    </svg>
                   </div>
                   <div className="msg-content">
                     <div className="msg-bubble">
                       <div className="dots">
-                        <div className="dot"></div>
-                        <div className="dot"></div>
-                        <div className="dot"></div>
+                        <div className="dot" />
+                        <div className="dot" />
+                        <div className="dot" />
                       </div>
                     </div>
                   </div>
@@ -221,11 +264,21 @@ export default function Home() {
               return (
                 <div key={m.id} className="msg-wrapper user">
                   <div className="avatar">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
                   </div>
                   <div className="msg-content">
                     <div className="msg-bubble" dangerouslySetInnerHTML={{ __html: fmt(m.text) }} />
-                    <span className="msg-time">{m.time}</span>
+                    <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                      <span className="msg-time">{m.time}</span>
+                      {m.mode && (
+                        <span className="msg-mode-tag">
+                          {m.mode === "zero_shot" ? "0-shot" : "few-shot"}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               );
@@ -235,14 +288,17 @@ export default function Home() {
             return (
               <div key={m.id} className="msg-wrapper bot">
                 <div className="avatar bot">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="2" />
+                    <circle cx="12" cy="5" r="2" />
+                    <path d="M12 7v4" />
+                  </svg>
                 </div>
                 <div className="msg-content">
-                  {isTyping ? (
-                    <Typewriter html={fmt(m.text)} onDone={handleTypeDone} />
-                  ) : (
-                    <div className="msg-bubble" dangerouslySetInnerHTML={{ __html: fmt(m.text) }} />
-                  )}
+                  {isTyping
+                    ? <Typewriter html={fmt(m.text)} onDone={handleTypeDone} />
+                    : <div className="msg-bubble" dangerouslySetInnerHTML={{ __html: fmt(m.text) }} />
+                  }
                   <span className="msg-time">{m.time}</span>
                 </div>
               </div>
@@ -250,37 +306,56 @@ export default function Home() {
           })}
         </div>
 
-        {/* ================= INPUT AREA ================= */}
         <footer className="chat-input-area">
-          <div className="suggestions-row">
-            {showWelcome && SUGGESTIONS.map((s, i) => (
-              <button key={i} className="suggestion-btn" onClick={() => send(s.q)}>
-                {s.label}
-              </button>
-            ))}
-          </div>
+          {showWelcome && (
+            <div className="suggestions-row">
+              {SUGGESTIONS.map((s, i) => (
+                <button key={i} className="suggestion-btn" onClick={() => setInput(s.q)}>
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          )}
 
-          <div className="input-box">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") send(input);
-              }}
-              placeholder="Ask about exercises, routines, or nutrition..."
-              disabled={sending}
-            />
-            
-            <button
-              className="action-btn send"
-              disabled={!input.trim() || sending}
-              onClick={() => send(input)}
-            >
-              SEND
-            </button>
+          <div className="input-container">
+            <div className="mode-toggle-pill-container">
+              <span className="mode-label">Mode AI:</span>
+              <div className="mode-toggle-pills">
+                <button
+                  className={`mode-pill ${mode === "zero_shot" ? "active" : ""}`}
+                  onClick={() => setMode("zero_shot")}
+                >
+                  Zero-shot
+                </button>
+                <button
+                  className={`mode-pill ${mode === "few_shot" ? "active" : ""}`}
+                  onClick={() => setMode("few_shot")}
+                >
+                  Few-shot
+                </button>
+              </div>
+            </div>
+
+            <div className="input-box">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") send(input); }}
+                placeholder="Ask about exercises, routines, or nutrition..."
+                disabled={sending}
+              />
+              <button
+                className="action-btn send"
+                disabled={!input.trim() || sending}
+                onClick={() => send(input)}
+              >
+                SEND
+              </button>
+            </div>
           </div>
         </footer>
+
       </div>
     </>
   );
